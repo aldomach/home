@@ -1,0 +1,11 @@
+# Pendientes y hoja de ruta
+- [x] H0: definir dominio y repositorio, independencia y arquitectura propuesta.
+- [ ] H0: revisar especificación, licencia y decisiones pendientes.
+- [ ] H1: estructura Python, configuración, migraciones, interfaz, categorías y búsqueda; pruebas básicas. Catálogo no público por defecto.
+- [ ] H2: CRUD de aplicaciones y categorías, etiquetas, orden, ocultación; administración protegida desde el primer momento.
+- [ ] H3: completar sesiones, roles, TOTP, auditoría y pruebas negativas de exposición; bloquear publicación hasta aprobar.
+- [ ] H4: temas, favoritos, vistas, exportación/importación autorizada.
+- [ ] H5: Docker ARM64/AMD64, documentación Nginx, HTTPS, persistencia, backup/restauración y rollback. Validar servicios existentes.
+- [ ] H6: pruebas funcionales y seguridad, restauración comprobada, documentación reproducible, versión 1.0.0.
+- [ ] H7: evaluar monitoreo de disponibilidad, notificaciones y estadísticas opcionales; no duplicar motores externos.
+Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concretos cuando sea útil y enlazar los commits/PR.
