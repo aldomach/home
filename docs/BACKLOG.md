@@ -46,3 +46,11 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [ ] Etiquetas, auditoría, errores de formulario amigables, permisos granulares.
 
 - [x] Etiqueta de imagen anterior pre-h2 verificada; restauración real pendiente.
+
+## Dashboard y Home Connect
+- [x] Registrar dirección visual y propuesta de contrato de integración.
+- [x] Alta de categoría/aplicación y habilitación confirmadas por propietario.
+- [ ] Mejorar administración: toggle visible, aviso al guardar deshabilitado, vista previa, confirmaciones y errores amigables.
+- [ ] Dashboard compacto responsive, vistas configurables y widgets autorizados.
+- [ ] Home Connect v1: registro con aprobación, tokens por servicio, scopes y revocación, heartbeat y estado stale, pruebas de aislamiento.
+- [ ] Adaptadores de checks con mitigación SSRF, métricas e histórico, SDK y ejemplos para Codex/IA, eventos opcionales.

@@ -34,3 +34,5 @@
 - CRUD de aplicaciones y categorías, visibilidad, habilitación, orden e iconos; autorización admin y CSRF en escrituras. Tres pruebas nuevas pendientes de ejecución.
 
 - Validación H2 ARM64: 14 pruebas aprobadas; procedimiento de pruebas corregido para excluir respaldos privados. Imagen pre-h2 conservada; actualización local pendiente.
+
+- Documentar dirección visual modular y contrato propuesto Home Connect para integración de futuras aplicaciones; no implementados todavía.

@@ -18,3 +18,6 @@ Registrar cambios con fecha, contexto, alternativas, decisión, consecuencias y 
 - ADR-012: sesiones opacas aleatorias con hash en base, expiración fija de 8 horas, roles iniciales user/admin; todos los usuarios habilitados pueden ver entradas private; permisos granulares posteriores. Cookies Secure por defecto; excepción explícita exclusivamente para HTTP de laboratorio. Límite persistente 8 intentos/5 min por usuario y peer; detrás de proxy puede compartir bucket, revisar antes de publicar. Sin cuenta ni contraseña predeterminadas.
 
 - ADR-013: administración inicial con formularios HTML POST, orden numérico, iconos locales predefinidos y eliminación explícitamente confirmada. Categorías no vacías no se eliminan. Nuevos servicios privados y deshabilitados por defecto. Sin migración adicional. Errores HTTP inicialmente; UX y auditoría pendientes.
+
+- ADR-014: dirección visual confirmada: dashboard oscuro compacto y modular por categorías; métricas y widgets opcionales, sin filtrar datos privados. Diseño detallado propuesto en VISUAL-DESIGN.md.
+- ADR-015: contrato de integración versionado requerido; Home Connect es nombre y diseño provisional. Registro sujeto a aprobación, token por servicio, telemetría limitada al propio servicio, independencia y ausencia de ejecución de plugins externos dentro de Home. Ver HOME-CONNECT.md.

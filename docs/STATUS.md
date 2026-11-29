@@ -5,7 +5,7 @@ Actualizado: 2026-11-28.
 |---|---|---|
 | H0 Diseño | Documentado; revisión pendiente | MASTER.md y DECISIONS.md |
 | H1 Base y portal | Pruebas ARM64 y smoke test aprobados; cierre pendiente | Rama develop/h1-portal |
-| H2 Administración | CRUD inicial; 14 pruebas aprobadas, navegador pendiente | Módulo admin |
+| H2 Administración | CRUD inicial; 14 pruebas aprobadas; alta y habilitación confirmadas en navegador | Módulo admin |
 | H3 Seguridad | Base validada; TOTP y auditoría pendientes | Migración 0002 y módulo auth |
 | H4 Personalización | Pendiente | — |
 | H5 Despliegue | Pendiente | — |
@@ -45,3 +45,6 @@ Propietario confirmó acceso por túnel SSH y respondió afirmativamente a la pr
 
 ## Validación H2 — 2026-11-29 UTC
 Evidencia de terminal del propietario, e8f3df8: imagen previa etiquetada home-home:pre-h2 y verificada por inspect; build ARM64 18,9 s. Primer intento de pruebas bloqueado al copiar backups con permisos 0700; se corrigió copiando exclusivamente app, tests, migrations, alembic.ini y pyproject.toml. Resultado 14 passed, 1 warning (Starlette/httpx), 8,66 s. CRUD, autorización y validación aprobados. Disco 65%, 17 GB disponibles; caché Docker 741,1 MB; no se realizó limpieza. Contenedor activo aún en versión auth; siguiente paso backup privado y actualización local, comprobar navegador. Sin cambios Nginx. TOTP, auditoría, etiquetas y errores amigables pendientes.
+
+## Preferencias visuales e integración — 2026-11-29
+Propietario confirmó alta de categoría y aplicación desde UI y resolución al habilitarla. Solicitó dashboard compacto inspirado en referencias visuales y contrato para integrar proyectos desarrollados con IA/Codex y monitorear estados. Se documentan VISUAL-DESIGN.md y HOME-CONNECT.md; todavía no implementados. Pendiente confirmar resto de CRUD interactivo, TOTP, auditoría y seguridad antes de publicar.
