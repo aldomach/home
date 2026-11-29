@@ -36,4 +36,6 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [ ] TOTP, auditoría, gestión de usuarios y recuperación, CRUD y revisión de proxy/rate limit.
 
 - [x] Suite de 11 pruebas aprobada en ARM64 (9235551).
-- [ ] Backup y migración del volumen existente; alta de administrador y prueba interactiva.
+- [x] Backup íntegro, migración del volumen existente y alta interactiva de administrador.
+- [ ] Prueba interactiva de login y catálogo persistente tras migración.
+- [ ] Verificar restauración y estrategia de imagen previa; etiquetado anterior fallido.

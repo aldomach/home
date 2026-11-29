@@ -32,3 +32,5 @@ Validar en contenedor temporal con base de pruebas; no modificar volumen activo 
 
 ## Validación de auth
 9235551: 11 passed, 1 warning, 5,76 s; build 18,7 s. Antes de actualizar el volumen existente usar sqlite3.Connection.backup desde el contenedor activo, exportar el archivo a un directorio privado ignorado por Git y comprobar PRAGMA integrity_check. Conservar también la imagen anterior para recuperación. No eliminar volúmenes. La migración sobre datos existentes requiere verificación separada.
+
+Antes de una futura reconstrucción, conservar y verificar la imagen activa con una etiqueta exclusiva antes de ejecutar build; si el identificador no es resoluble, detener la actualización hasta definir una alternativa de rollback. En esta actualización el backup fue íntegro pero no se pudo etiquetar la imagen anterior. No se ha probado restauración. El portal usa cookies Secure por defecto; prueba interactiva mediante túnel SSH y navegador local con soporte para Secure en localhost o mediante entorno HTTPS aislado, sin desactivar seguridad en producción.

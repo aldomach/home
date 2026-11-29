@@ -27,3 +27,5 @@
 - Migración 0002, CLI de alta y pruebas pendientes de ejecución. Sin TOTP, auditoría ni CRUD todavía.
 
 - Validación ARM64 de autenticación: 11 pruebas aprobadas; advertencias reducidas de nueve a una. Actualización del volumen existente pendiente.
+
+- Migración 0002 sobre volumen existente, backup íntegro y alta de administrador confirmados. Etiquetado de imagen anterior fallido; registrar limitación de rollback.
