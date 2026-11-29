@@ -21,3 +21,5 @@ Registrar cambios con fecha, contexto, alternativas, decisión, consecuencias y 
 
 - ADR-014: dirección visual confirmada: dashboard oscuro compacto y modular por categorías; métricas y widgets opcionales, sin filtrar datos privados. Diseño detallado propuesto en VISUAL-DESIGN.md.
 - ADR-015: contrato de integración versionado requerido; Home Connect es nombre y diseño provisional. Registro sujeto a aprobación, token por servicio, telemetría limitada al propio servicio, independencia y ausencia de ejecución de plugins externos dentro de Home. Ver HOME-CONNECT.md.
+
+- ADR-016: control explícito de alcance por objetivos y bloque activo, criterios de aceptación, evidencia y registro de desviaciones. ROADMAP establece prioridad operativa; MASTER conserva requisitos. Cambios de alcance requieren aprobación. No implica protección automática de rama ni CI ya implementada.

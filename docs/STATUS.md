@@ -1,5 +1,5 @@
 # Estado del proyecto
-Actualizado: 2026-11-28.
+Actualizado: 2026-11-29.
 
 | Hito | Estado | Evidencia |
 |---|---|---|
@@ -13,7 +13,7 @@ Actualizado: 2026-11-28.
 | H7 Monitoreo opcional | Futuro | — |
 
 Confirmado: repositorio inicialmente vacío, rama main, público y permisos de escritura; dominio comunicado como disponible por el propietario, DNS y HTTPS no comprobados. No se ha modificado el VPS.
-Próximo paso: smoke test Docker en loopback, recreación del contenedor y revisión visual; cerrar H1 antes de integrar administración.
+Próximo paso vigente: B01.1, dashboard compacto. Consultar ROADMAP.md para prioridades actuales; las entradas históricas inferiores no sustituyen este próximo paso.
 Bloqueos/decisiones: licencia, puerto libre, versiones, retención, validación de infraestructura. No cargar datos privados hasta contar con controles verificados.
 Actualizar este archivo en cada hito con commit, pruebas ejecutadas, resultado, pendientes y próximo paso.
 
@@ -48,3 +48,6 @@ Evidencia de terminal del propietario, e8f3df8: imagen previa etiquetada home-ho
 
 ## Preferencias visuales e integración — 2026-11-29
 Propietario confirmó alta de categoría y aplicación desde UI y resolución al habilitarla. Solicitó dashboard compacto inspirado en referencias visuales y contrato para integrar proyectos desarrollados con IA/Codex y monitorear estados. Se documentan VISUAL-DESIGN.md y HOME-CONNECT.md; todavía no implementados. Pendiente confirmar resto de CRUD interactivo, TOTP, auditoría y seguridad antes de publicar.
+
+## Control de ejecución
+El propietario requiere evitar desviaciones. Se establece matriz OBJ-01 a OBJ-12, bloque activo B01 y criterios de cierre. Estado verificado hasta ahora: 14 pruebas aprobadas sobre e8f3df8; creación y habilitación en navegador confirmadas. No se afirma validación completa de todas las operaciones visuales. El control es documental, no un bloqueo automático de GitHub. Próxima intervención: implementar B01.1, no replanificar.

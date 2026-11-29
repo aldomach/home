@@ -54,3 +54,6 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [ ] Dashboard compacto responsive, vistas configurables y widgets autorizados.
 - [ ] Home Connect v1: registro con aprobación, tokens por servicio, scopes y revocación, heartbeat y estado stale, pruebas de aislamiento.
 - [ ] Adaptadores de checks con mitigación SSRF, métricas e histórico, SDK y ejemplos para Codex/IA, eventos opcionales.
+
+## Control de prioridades
+El orden operativo vigente está en ROADMAP.md; esta lista conserva requisitos y pendientes históricos. Ideas nuevas: registrar aquí como propuestas sin ejecutar ni cambiar el bloque activo sin aprobación. No cerrar tareas sin evidencia. B01.1 es el próximo trabajo.

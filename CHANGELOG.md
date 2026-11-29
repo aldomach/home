@@ -36,3 +36,5 @@
 - Validación H2 ARM64: 14 pruebas aprobadas; procedimiento de pruebas corregido para excluir respaldos privados. Imagen pre-h2 conservada; actualización local pendiente.
 
 - Documentar dirección visual modular y contrato propuesto Home Connect para integración de futuras aplicaciones; no implementados todavía.
+
+- Control de alcance: matriz de objetivos, hoja de ruta con bloque activo, criterios de cierre e instrucciones obligatorias para asistentes. Sin cambios de aplicación.
