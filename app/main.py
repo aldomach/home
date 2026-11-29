@@ -40,13 +40,14 @@ def create_app(db_path: Path | None = None):
         return response
 
     @app.get("/", response_class=HTMLResponse)
-    def index(request: Request, q: str = Query("", max_length=200), category: int | None = None):
+    def index(request: Request, q: str = Query("", max_length=200), category: str = Query("", max_length=20)):
+        selected = int(category) if category.isascii() and category.isdecimal() else None
         with Session(engine) as session:
             all_items = public_catalog(session)
             groups = list({item["category_id"]: item["category"] for item in all_items}.items())
-            items = public_catalog(session, q, category)
+            items = public_catalog(session, q, selected)
         return templates.TemplateResponse(request=request, name="index.html",
-            context={"items": items, "groups": groups, "q": q, "selected": category})
+            context={"items": items, "groups": groups, "q": q, "selected": selected})
 
     @app.get("/healthz")
     def health():
