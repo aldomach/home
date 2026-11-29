@@ -15,3 +15,6 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [ ] Ejecutar pruebas y corregir fallos; probar navegador, persistencia y builds.
 - [ ] Lock de dependencias; etiquetas, orden configurado y componentes visuales definitivos.
 - [ ] Revisar PR y fusionar solo tras validación.
+
+- [x] H1.1: revisión estática y nuevas pruebas de regresión escritas.
+- [ ] H1.1: obtener ejecución real de pytest y verificar sus resultados.

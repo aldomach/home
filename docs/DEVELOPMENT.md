@@ -21,3 +21,5 @@ curl -f http://127.0.0.1:8095/healthz
 ```
 Detener sin eliminar datos: docker compose down. No usar down -v si se desea conservar la base. Migraciones automáticas al arrancar el contenedor de desarrollo; procedimiento productivo de backup y rollback aún pendiente.
 Pruebas: pytest comprueba catálogo público, filtros, exclusión de privados/administrativos/deshabilitados, URLs inseguras, rutas no implementadas y health. No se han ejecutado en esta sesión. Pendientes: lock de dependencias, auditoría, pruebas visuales, build ARM64/AMD64, autenticación y administración.
+
+H1.1: si no hay acceso DNS a GitHub, ejecutar los comandos en un entorno local con conectividad. La revisión estática no sustituye pytest. Las pruebas incluyen reapertura de SQLite, filtro vacío y escape HTML.

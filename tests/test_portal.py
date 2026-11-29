@@ -51,3 +51,37 @@ def test_no_private_routes(client):
 
 def test_health(client):
     assert client.get("/healthz").json() == {"status": "ok"}
+
+
+def test_empty_category_form(client):
+    response = client.get("/", params={"category": "", "q": ""})
+    assert response.status_code == 200
+    assert "Public blog" in response.text
+
+def test_search_escapes_html(client):
+    response = client.get("/", params={"q": "<script>alert(1)</script>"})
+    assert response.status_code == 200
+    assert "<script>alert(1)</script>" not in response.text
+    assert "&lt;script&gt;" in response.text
+
+def test_url_validation():
+    from app.modules.catalog.service import safe_url
+    for url in ["javascript:alert(1)", "//example.org", "https://user:pass@example.org", "https://example.org:99999", "https://example.org:abc", "https://example.org/\n"]:
+        assert not safe_url(url)
+    assert safe_url("https://example.org:8443/path")
+
+def test_persistence(tmp_path, monkeypatch):
+    path = tmp_path / "persist.db"
+    monkeypatch.setenv("HOME_DB_PATH", str(path))
+    command.upgrade(Config("alembic.ini"), "head")
+    engine = make_engine(path)
+    with Session(engine) as db:
+        category = Category(name="Persistencia")
+        db.add(category)
+        db.flush()
+        db.add(Application(name="Persisted", url="https://example.org", category_id=category.id, enabled=True, visibility="public"))
+        db.commit()
+    engine.dispose()
+    command.upgrade(Config("alembic.ini"), "head")
+    with TestClient(create_app(path)) as test:
+        assert "Persisted" in test.get("/").text

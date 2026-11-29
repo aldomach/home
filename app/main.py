@@ -8,7 +8,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.core.config import database_path
 from app.database.session import make_engine
-from app.modules.catalog.service import public_catalog
+from app.modules.catalog.service import public_catalog, filter_catalog
 
 ROOT = Path(__file__).parent
 
@@ -44,8 +44,8 @@ def create_app(db_path: Path | None = None):
         selected = int(category) if category.isascii() and category.isdecimal() else None
         with Session(engine) as session:
             all_items = public_catalog(session)
-            groups = list({item["category_id"]: item["category"] for item in all_items}.items())
-            items = public_catalog(session, q, selected)
+        groups = list({item["category_id"]: item["category"] for item in all_items}.items())
+        items = filter_catalog(all_items, q, selected)
         return templates.TemplateResponse(request=request, name="index.html",
             context={"items": items, "groups": groups, "q": q, "selected": selected})
 
@@ -53,6 +53,7 @@ def create_app(db_path: Path | None = None):
     def health():
         with engine.connect() as conn:
             conn.execute(text("SELECT id FROM applications LIMIT 1"))
+            conn.execute(text("SELECT id FROM categories LIMIT 1"))
         return {"status": "ok"}
 
     return app

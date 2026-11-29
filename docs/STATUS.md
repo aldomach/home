@@ -18,3 +18,6 @@ Bloqueos/decisiones: licencia, puerto libre, versiones, retención, validación 
 Actualizar este archivo en cada hito con commit, pruebas ejecutadas, resultado, pendientes y próximo paso.
 
 H1: FastAPI/Jinja2, SQLite/Alembic, catálogo exclusivamente público, filtros, tema, seed explícito del blog, Compose local y pruebas escritas. Sin autenticación ni CRUD aún. No se han ejecutado pruebas ni builds en esta sesión; no desplegar. Ver DEVELOPMENT.md.
+
+## H1.1 — revisión estática y validación
+Intento de clonar en entorno de ejecución: falló por DNS (Could not resolve host: github.com). No se ejecutó pytest. Se revisó el código vía conector GitHub: se unificó la lectura de catálogo para evitar consultas duplicadas, se endureció la validación del puerto URL y se amplió la cobertura de filtros, escape y persistencia. Validación efectiva pendiente; PR #1 sigue en borrador. No hubo despliegue.

@@ -7,3 +7,8 @@
 ## 0.1.0-dev — H1 (2026-11-28)
 - Esqueleto web, migración, catálogo público, búsqueda, tema, Docker local y pruebas escritas.
 - Sin pruebas ejecutadas, sin despliegue; autenticación y administración pendientes.
+
+### H1.1 — revisión estática
+- Catálogo leído una sola vez por solicitud; filtros sobre resultados ya autorizados.
+- Validación de puertos URL y health de ambas tablas.
+- Pruebas adicionales de regresión y persistencia; ejecución bloqueada por DNS del entorno.
