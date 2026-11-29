@@ -1,0 +1,11 @@
+# Decisiones de arquitectura
+2026-11-28. Registro inicial.
+- ADR-001 Aceptada: dominio home.aldo.net.ar; blog permanece independiente.
+- ADR-002 Aceptada: repositorio aldomach/home independiente; sin integración obligatoria.
+- ADR-003 Propuesta: monolito modular FastAPI/Jinja2/HTMX/Alpine/Tailwind.
+- ADR-004 Propuesta: SQLite, SQLAlchemy y Alembic.
+- ADR-005 Aceptada: autorización del catálogo en servidor; no exponer enlaces privados ni compartir credenciales/sesiones con destinos.
+- ADR-006 Propuesta: Docker Compose, loopback, Nginx existente; preservar servicios.
+- ADR-007 Aceptada: documentación, avances, faltantes y decisiones versionados en Git; sin secretos ni inventario privado en repositorio público.
+- ADR-008 Propuesta: monitoreo opcional posterior, sin dependencia obligatoria.
+Registrar cambios con fecha, contexto, alternativas, decisión, consecuencias y estado. No modificar decisiones históricas sin dejar trazabilidad.
