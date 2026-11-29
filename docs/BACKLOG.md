@@ -18,3 +18,8 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 
 - [x] H1.1: revisión estática y nuevas pruebas de regresión escritas.
 - [ ] H1.1: obtener ejecución real de pytest y verificar sus resultados.
+
+- [x] Build ARM64 y ocho pruebas aprobadas en commit 5ec100f.
+- [x] Clon SSH dedicado y comprobación inicial de puerto.
+- [ ] Revalidar corrección de advertencia Alembic; evaluar advertencia Starlette/httpx.
+- [ ] Smoke test de Compose y persistencia tras recrear; revisión visual.

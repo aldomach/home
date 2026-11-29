@@ -4,7 +4,7 @@ Actualizado: 2026-11-28.
 | Hito | Estado | Evidencia |
 |---|---|---|
 | H0 Diseño | Documentado; revisión pendiente | MASTER.md y DECISIONS.md |
-| H1 Base y portal | Implementación inicial; validación pendiente | Rama develop/h1-portal |
+| H1 Base y portal | Pruebas ARM64 aprobadas; smoke test pendiente | Rama develop/h1-portal |
 | H2 Administración | Pendiente | — |
 | H3 Seguridad | Pendiente | — |
 | H4 Personalización | Pendiente | — |
@@ -13,7 +13,7 @@ Actualizado: 2026-11-28.
 | H7 Monitoreo opcional | Futuro | — |
 
 Confirmado: repositorio inicialmente vacío, rama main, público y permisos de escritura; dominio comunicado como disponible por el propietario, DNS y HTTPS no comprobados. No se ha modificado el VPS.
-Próximo paso: ejecutar pytest, comprobar interfaz y persistencia en Docker, revisar dependencias y cerrar H1 antes de integrar administración.
+Próximo paso: smoke test Docker en loopback, recreación del contenedor y revisión visual; cerrar H1 antes de integrar administración.
 Bloqueos/decisiones: licencia, puerto libre, versiones, retención, validación de infraestructura. No cargar datos privados hasta contar con controles verificados.
 Actualizar este archivo en cada hito con commit, pruebas ejecutadas, resultado, pendientes y próximo paso.
 
@@ -21,3 +21,6 @@ H1: FastAPI/Jinja2, SQLite/Alembic, catálogo exclusivamente público, filtros, 
 
 ## H1.1 — revisión estática y validación
 Intento de clonar en entorno de ejecución: falló por DNS (Could not resolve host: github.com). No se ejecutó pytest. Se revisó el código vía conector GitHub: se unificó la lectura de catálogo para evitar consultas duplicadas, se endureció la validación del puerto URL y se amplió la cobertura de filtros, escape y persistencia. Validación efectiva pendiente; PR #1 sigue en borrador. No hubo despliegue.
+
+## Validación en arm-dos — 2026-11-29 UTC
+Evidencia: salida de terminal suministrada por el propietario, commit 5ec100f. Clon y autenticación SSH mediante Deploy Key dedicada confirmados; dry-run sin errores (sin escritura real). Docker requiere sudo; puerto 8095 sin listener en comprobación inicial. Build ARM64 correcto en 32,2 s; Python 3.12.16; pytest 8 passed, 9 warnings en 1,32 s. Pruebas de catálogo público, filtros, rutas privadas ausentes, health, escape, URLs y persistencia SQLite aprobadas. Advertencias: una de Starlette/httpx y ocho de Alembic path_separator. Se agrega path_separator=os; requiere revalidación. No se cambia httpx sin validar compatibilidad. Compose run creó red y volumen del proyecto, sin publicar puertos. Pendientes: smoke test de servicio y persistencia del volumen, revisión visual, CI, lock, AMD64. Nginx no modificado.

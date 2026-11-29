@@ -23,3 +23,6 @@ Detener sin eliminar datos: docker compose down. No usar down -v si se desea con
 Pruebas: pytest comprueba catálogo público, filtros, exclusión de privados/administrativos/deshabilitados, URLs inseguras, rutas no implementadas y health. No se han ejecutado en esta sesión. Pendientes: lock de dependencias, auditoría, pruebas visuales, build ARM64/AMD64, autenticación y administración.
 
 H1.1: si no hay acceso DNS a GitHub, ejecutar los comandos en un entorno local con conectividad. La revisión estática no sustituye pytest. Las pruebas incluyen reapertura de SQLite, filtro vacío y escape HTML.
+
+## Evidencia de validación ARM64
+Commit 5ec100f: build exitoso, 8 passed, 9 warnings. En arm-dos se requiere sudo para Docker. No se modificaron grupos. Para pruebas: montar el repositorio de solo lectura en /workspace, copiar a /tmp/home-src dentro del contenedor y ejecutar pip install --no-cache-dir '.[test]' y pytest desde esa copia. No publicar puertos durante pytest. Para smoke test local usar Compose con binding 127.0.0.1 y verificar puerto libre antes; sin Nginx. El volumen de desarrollo no es producción.

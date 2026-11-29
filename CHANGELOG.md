@@ -12,3 +12,7 @@
 - Catálogo leído una sola vez por solicitud; filtros sobre resultados ya autorizados.
 - Validación de puertos URL y health de ambas tablas.
 - Pruebas adicionales de regresión y persistencia; ejecución bloqueada por DNS del entorno.
+
+### Validación ARM64
+- Build y ocho pruebas aprobadas en 5ec100f (evidencia de terminal del propietario).
+- Configurar path_separator de Alembic; revalidación pendiente.
