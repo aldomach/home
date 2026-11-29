@@ -17,11 +17,12 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [ ] Revisar PR y fusionar solo tras validación.
 
 - [x] H1.1: revisión estática y nuevas pruebas de regresión escritas.
-- [ ] H1.1: obtener ejecución real de pytest y verificar sus resultados.
+- [x] H1.1: obtener ejecución real de pytest y verificar sus resultados.
 
 - [x] Build ARM64 y ocho pruebas aprobadas en commit 5ec100f.
 - [x] Clon SSH dedicado y comprobación inicial de puerto.
-- [ ] Revalidar corrección de advertencia Alembic; evaluar advertencia Starlette/httpx.
+- [x] Revalidar corrección de advertencia Alembic.
+- [ ] Evaluar advertencia Starlette/httpx.
 - [ ] Smoke test de Compose y persistencia tras recrear; revisión visual.
 
 - [x] Smoke test inicial: arranque Docker, health HTTP y catálogo público con blog.
@@ -33,3 +34,6 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [x] Escribir base auth, migración y pruebas de roles, CSRF, límites y revocación.
 - [ ] Ejecutar suite en ARM64 y verificar migración desde 0001; backup antes de actualizar volumen.
 - [ ] TOTP, auditoría, gestión de usuarios y recuperación, CRUD y revisión de proxy/rate limit.
+
+- [x] Suite de 11 pruebas aprobada en ARM64 (9235551).
+- [ ] Backup y migración del volumen existente; alta de administrador y prueba interactiva.

@@ -29,3 +29,6 @@ Commit 5ec100f: build exitoso, 8 passed, 9 warnings. En arm-dos se requiere sudo
 
 ## Autenticación inicial
 Validar en contenedor temporal con base de pruebas; no modificar volumen activo hasta obtener resultados. Alta tras migración: `sudo docker compose exec home python -m scripts.create_user admin --role admin` (contraseña solicitada sin eco, no compartir). Cookies Secure por defecto: para laboratorio HTTP únicamente se puede configurar HOME_INSECURE_LOCAL_COOKIES=1 en un entorno aislado; nunca en producción. Para publicar faltan TOTP, auditoría, recuperación, revisión de proxy, permisos y seguridad. No hay cuentas por defecto.
+
+## Validación de auth
+9235551: 11 passed, 1 warning, 5,76 s; build 18,7 s. Antes de actualizar el volumen existente usar sqlite3.Connection.backup desde el contenedor activo, exportar el archivo a un directorio privado ignorado por Git y comprobar PRAGMA integrity_check. Conservar también la imagen anterior para recuperación. No eliminar volúmenes. La migración sobre datos existentes requiere verificación separada.

@@ -25,3 +25,5 @@
 ### Autenticación inicial (desarrollo)
 - Usuarios Argon2id, sesiones, CSRF, limitación de intentos, catálogo por rol y acceso administrativo protegido.
 - Migración 0002, CLI de alta y pruebas pendientes de ejecución. Sin TOTP, auditoría ni CRUD todavía.
+
+- Validación ARM64 de autenticación: 11 pruebas aprobadas; advertencias reducidas de nueve a una. Actualización del volumen existente pendiente.

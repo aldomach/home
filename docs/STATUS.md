@@ -33,3 +33,6 @@ Evidencia de terminal del propietario: tras recrear el contenedor de 33fc111, /h
 
 ## Autenticación inicial
 Implementados usuarios locales, Argon2id, sesiones opacas con hash en SQLite (8 h), cookies seguras por defecto, CSRF, límites persistentes por usuario y peer, roles user/admin, catálogo autorizado y página administrativa protegida sin CRUD. Alta interactiva CLI. Pruebas nuevas escritas, no ejecutadas. Pendientes TOTP, auditoría, recuperación, permisos granulares, revisión del límite detrás de proxy y pruebas de producción. Mantener contenedor anterior hasta validar en aislamiento; no publicar.
+
+## Validación de autenticación — 2026-11-29 UTC
+Evidencia de terminal del propietario, commit 9235551: build ARM64 exitoso en 18,7 s, pytest 11 passed, 1 warning en 5,76 s. Roles, cierre y revocación de sesión, CSRF, límite de intentos y usuario deshabilitado aprobados junto a las ocho pruebas previas. Advertencias Alembic resueltas; queda Starlette/httpx. Migración 0002 validada en bases temporales nuevas, no todavía en el volumen existente. Próximo paso: backup SQLite mediante API de backup, integrity_check, actualización del contenedor y alta interactiva del administrador. No publicar ni modificar Nginx.
