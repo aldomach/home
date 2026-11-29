@@ -23,3 +23,7 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [x] Clon SSH dedicado y comprobación inicial de puerto.
 - [ ] Revalidar corrección de advertencia Alembic; evaluar advertencia Starlette/httpx.
 - [ ] Smoke test de Compose y persistencia tras recrear; revisión visual.
+
+- [x] Smoke test inicial: arranque Docker, health HTTP y catálogo público con blog.
+- [x] Recreación del contenedor sin eliminar volumen.
+- [ ] Confirmar catálogo persistente después de recrear y estado healthy.

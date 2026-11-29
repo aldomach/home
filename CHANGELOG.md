@@ -16,3 +16,6 @@
 ### Validación ARM64
 - Build y ocho pruebas aprobadas en 5ec100f (evidencia de terminal del propietario).
 - Configurar path_separator de Alembic; revalidación pendiente.
+
+### Smoke test local
+- Arranque Docker y catálogo público confirmados en arm-dos; consumo puntual registrado. Persistencia tras recreación pendiente de comprobación.
