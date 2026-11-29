@@ -1,0 +1,23 @@
+# Desarrollo local — H1
+Estado: prototipo público, no autorizado para producción.
+Python 3.12. Desde la raíz del repositorio en Linux/WSL:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+alembic upgrade head
+python -m scripts.seed_demo
+python -m pytest -q
+uvicorn app.main:app --host 127.0.0.1 --port 8095
+```
+Abrir http://127.0.0.1:8095. Puerto de ejemplo; confirmar disponibilidad. El seed es opcional e incluye solo el blog público.
+Docker local (no ejecutar en producción todavía):
+```bash
+docker compose up --build -d
+docker compose exec home python -m scripts.seed_demo
+docker compose ps
+docker compose logs --tail=50 home
+curl -f http://127.0.0.1:8095/healthz
+```
+Detener sin eliminar datos: docker compose down. No usar down -v si se desea conservar la base. Migraciones automáticas al arrancar el contenedor de desarrollo; procedimiento productivo de backup y rollback aún pendiente.
+Pruebas: pytest comprueba catálogo público, filtros, exclusión de privados/administrativos/deshabilitados, URLs inseguras, rutas no implementadas y health. No se han ejecutado en esta sesión. Pendientes: lock de dependencias, auditoría, pruebas visuales, build ARM64/AMD64, autenticación y administración.

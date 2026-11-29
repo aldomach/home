@@ -9,3 +9,9 @@
 - [ ] H6: pruebas funcionales y seguridad, restauración comprobada, documentación reproducible, versión 1.0.0.
 - [ ] H7: evaluar monitoreo de disponibilidad, notificaciones y estadísticas opcionales; no duplicar motores externos.
 Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concretos cuando sea útil y enlazar los commits/PR.
+
+## H1 — seguimiento
+- [x] Esqueleto, modelos, migración inicial, catálogo público y filtros, CSS responsive, tema, Docker y pruebas escritas.
+- [ ] Ejecutar pruebas y corregir fallos; probar navegador, persistencia y builds.
+- [ ] Lock de dependencias; etiquetas, orden configurado y componentes visuales definitivos.
+- [ ] Revisar PR y fusionar solo tras validación.

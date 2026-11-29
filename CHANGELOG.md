@@ -3,3 +3,7 @@
 - Definición del portal, arquitectura propuesta, requisitos, seguridad y hoja de ruta.
 - Incorporación de seguimiento de avances, pendientes y decisiones en Git.
 - Sin implementación de aplicación ni despliegue; versión documental, no release de software.
+
+## 0.1.0-dev — H1 (2026-11-28)
+- Esqueleto web, migración, catálogo público, búsqueda, tema, Docker local y pruebas escritas.
+- Sin pruebas ejecutadas, sin despliegue; autenticación y administración pendientes.
