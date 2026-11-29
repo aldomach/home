@@ -21,3 +21,7 @@
 - Arranque Docker y catálogo público confirmados en arm-dos; consumo puntual registrado. Persistencia tras recreación pendiente de comprobación.
 
 - Persistencia del volumen y estado healthy confirmados tras recreación.
+
+### Autenticación inicial (desarrollo)
+- Usuarios Argon2id, sesiones, CSRF, limitación de intentos, catálogo por rol y acceso administrativo protegido.
+- Migración 0002, CLI de alta y pruebas pendientes de ejecución. Sin TOTP, auditoría ni CRUD todavía.

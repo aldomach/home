@@ -29,3 +29,7 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [x] Confirmar catálogo persistente después de recrear y estado healthy.
 
 - [ ] Implementar autenticación antes de habilitar CRUD administrativo; pruebas negativas obligatorias.
+
+- [x] Escribir base auth, migración y pruebas de roles, CSRF, límites y revocación.
+- [ ] Ejecutar suite en ARM64 y verificar migración desde 0001; backup antes de actualizar volumen.
+- [ ] TOTP, auditoría, gestión de usuarios y recuperación, CRUD y revisión de proxy/rate limit.

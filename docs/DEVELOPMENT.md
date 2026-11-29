@@ -26,3 +26,6 @@ H1.1: si no hay acceso DNS a GitHub, ejecutar los comandos en un entorno local c
 
 ## Evidencia de validación ARM64
 Commit 5ec100f: build exitoso, 8 passed, 9 warnings. En arm-dos se requiere sudo para Docker. No se modificaron grupos. Para pruebas: montar el repositorio de solo lectura en /workspace, copiar a /tmp/home-src dentro del contenedor y ejecutar pip install --no-cache-dir '.[test]' y pytest desde esa copia. No publicar puertos durante pytest. Para smoke test local usar Compose con binding 127.0.0.1 y verificar puerto libre antes; sin Nginx. El volumen de desarrollo no es producción.
+
+## Autenticación inicial
+Validar en contenedor temporal con base de pruebas; no modificar volumen activo hasta obtener resultados. Alta tras migración: `sudo docker compose exec home python -m scripts.create_user admin --role admin` (contraseña solicitada sin eco, no compartir). Cookies Secure por defecto: para laboratorio HTTP únicamente se puede configurar HOME_INSECURE_LOCAL_COOKIES=1 en un entorno aislado; nunca en producción. Para publicar faltan TOTP, auditoría, recuperación, revisión de proxy, permisos y seguridad. No hay cuentas por defecto.

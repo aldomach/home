@@ -14,10 +14,14 @@ def safe_url(value: str) -> bool:
     except ValueError:
         return False
 
-def public_catalog(session: Session):
-    # H1 deliberately has no private catalog endpoint or client-side role switch.
+def public_catalog(session: Session, role: str | None = None):
+    allowed = ["public"]
+    if role in {"user", "admin"}:
+        allowed.append("private")
+    if role == "admin":
+        allowed.append("admin")
     stmt = (select(Application, Category).join(Category)
-            .where(Application.enabled.is_(True), Application.visibility == "public")
+            .where(Application.enabled.is_(True), Application.visibility.in_(allowed))
             .order_by(Category.position, Category.name, Application.position, Application.name, Application.id))
     result = []
     for app, group in session.execute(stmt):
@@ -25,7 +29,7 @@ def public_catalog(session: Session):
             continue
         result.append({"id": app.id, "name": app.name, "description": app.description,
                        "url": app.url, "category_id": group.id, "category": group.name,
-                       "icon": app.icon})
+                       "icon": app.icon, "visibility": app.visibility})
     return result
 
 

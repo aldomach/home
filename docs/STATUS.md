@@ -6,7 +6,7 @@ Actualizado: 2026-11-28.
 | H0 Diseño | Documentado; revisión pendiente | MASTER.md y DECISIONS.md |
 | H1 Base y portal | Pruebas ARM64 aprobadas; smoke test pendiente | Rama develop/h1-portal |
 | H2 Administración | Pendiente | — |
-| H3 Seguridad | Pendiente | — |
+| H3 Seguridad | Base implementada; pruebas pendientes | Migración 0002 y módulo auth |
 | H4 Personalización | Pendiente | — |
 | H5 Despliegue | Pendiente | — |
 | H6 Validación | Pendiente | — |
@@ -30,3 +30,6 @@ Evidencia de terminal del propietario sobre 33fc111: reconstrucción exitosa en 
 
 ## Persistencia confirmada — 2026-11-29 UTC
 Evidencia de terminal del propietario: tras recrear el contenedor de 33fc111, /healthz devuelve OK, catálogo conserva el blog, Docker healthy y logs de Uvicorn con HTTP 200. Repositorio local sincronizado a e0914a4, limpio. Pendientes H1: revalidación de advertencias, navegador, CI, dependencias y AMD64. Próximo bloque: autenticación antes de CRUD. No publicar todavía.
+
+## Autenticación inicial
+Implementados usuarios locales, Argon2id, sesiones opacas con hash en SQLite (8 h), cookies seguras por defecto, CSRF, límites persistentes por usuario y peer, roles user/admin, catálogo autorizado y página administrativa protegida sin CRUD. Alta interactiva CLI. Pruebas nuevas escritas, no ejecutadas. Pendientes TOTP, auditoría, recuperación, permisos granulares, revisión del límite detrás de proxy y pruebas de producción. Mantener contenedor anterior hasta validar en aislamiento; no publicar.

@@ -14,3 +14,5 @@ Registrar cambios con fecha, contexto, alternativas, decisión, consecuencias y 
 - ADR-010 H1: catálogo anónimo exclusivamente público; no simular roles ni exponer rutas privadas antes de autenticación real.
 
 - ADR-011: adelantar autenticación respecto del CRUD administrativo para evitar rutas de escritura sin protección. No equivale a aprobar publicación en producción.
+
+- ADR-012: sesiones opacas aleatorias con hash en base, expiración fija de 8 horas, roles iniciales user/admin; todos los usuarios habilitados pueden ver entradas private; permisos granulares posteriores. Cookies Secure por defecto; excepción explícita exclusivamente para HTTP de laboratorio. Límite persistente 8 intentos/5 min por usuario y peer; detrás de proxy puede compartir bucket, revisar antes de publicar. Sin cuenta ni contraseña predeterminadas.

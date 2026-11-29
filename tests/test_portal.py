@@ -46,8 +46,9 @@ def test_search_and_category(client):
     assert "Public blog" not in client.get("/", params={"category": 2}).text
 
 def test_no_private_routes(client):
-    for path in ("/admin", "/api/v1/applications", "/openapi.json", "/login"):
+    for path in ("/api/v1/applications", "/openapi.json"):
         assert client.get(path).status_code == 404
+    assert client.get("/admin", follow_redirects=False).status_code == 303
 
 def test_health(client):
     assert client.get("/healthz").json() == {"status": "ok"}
