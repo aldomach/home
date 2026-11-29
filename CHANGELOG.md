@@ -19,3 +19,5 @@
 
 ### Smoke test local
 - Arranque Docker y catálogo público confirmados en arm-dos; consumo puntual registrado. Persistencia tras recreación pendiente de comprobación.
+
+- Persistencia del volumen y estado healthy confirmados tras recreación.

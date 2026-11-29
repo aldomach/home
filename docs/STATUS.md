@@ -27,3 +27,6 @@ Evidencia: salida de terminal suministrada por el propietario, commit 5ec100f. C
 
 ## Smoke test local — 2026-11-29 UTC
 Evidencia de terminal del propietario sobre 33fc111: reconstrucción exitosa en 1,4 s, arranque de home-home-1 con binding 127.0.0.1:8095, seed del blog correcto, health HTTP OK y HTML del catálogo confirmado. Docker Stats: 52,96 MiB RAM, CPU 0,16%, 2 PIDS (muestra puntual). Recreación exitosa del contenedor; falta comprobar el catálogo después de recrear y estado healthy. Las ocho pruebas mostradas corresponden a la ejecución anterior a la corrección Alembic; revalidación pendiente. Sin cambios Nginx ni publicación externa.
+
+## Persistencia confirmada — 2026-11-29 UTC
+Evidencia de terminal del propietario: tras recrear el contenedor de 33fc111, /healthz devuelve OK, catálogo conserva el blog, Docker healthy y logs de Uvicorn con HTTP 200. Repositorio local sincronizado a e0914a4, limpio. Pendientes H1: revalidación de advertencias, navegador, CI, dependencias y AMD64. Próximo bloque: autenticación antes de CRUD. No publicar todavía.

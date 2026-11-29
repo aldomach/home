@@ -12,3 +12,5 @@ Registrar cambios con fecha, contexto, alternativas, decisión, consecuencias y 
 
 - ADR-009 Propuesta H1: HTML renderizado en servidor, CSS y JS locales mínimos; incorporar HTMX/Alpine/Tailwind/Lucide solo cuando aporten valor. Evitar CDN. Dependencias con rangos iniciales, lock y auditoría pendientes.
 - ADR-010 H1: catálogo anónimo exclusivamente público; no simular roles ni exponer rutas privadas antes de autenticación real.
+
+- ADR-011: adelantar autenticación respecto del CRUD administrativo para evitar rutas de escritura sin protección. No equivale a aprobar publicación en producción.

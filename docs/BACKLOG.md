@@ -26,4 +26,6 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 
 - [x] Smoke test inicial: arranque Docker, health HTTP y catálogo público con blog.
 - [x] Recreación del contenedor sin eliminar volumen.
-- [ ] Confirmar catálogo persistente después de recrear y estado healthy.
+- [x] Confirmar catálogo persistente después de recrear y estado healthy.
+
+- [ ] Implementar autenticación antes de habilitar CRUD administrativo; pruebas negativas obligatorias.
