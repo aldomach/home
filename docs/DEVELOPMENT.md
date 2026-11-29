@@ -37,3 +37,6 @@ Antes de una futura reconstrucción, conservar y verificar la imagen activa con 
 
 ## H2
 Acceder mediante túnel SSH desde el equipo cliente al puerto local 8095. Iniciar sesión y abrir /admin. Crear categoría, crear aplicación inicialmente privada/deshabilitada, editar, habilitar y verificar visibilidad; eliminación requiere confirmación. Categorías ocupadas no se eliminan. Probar con datos ficticios. No hay migración nueva. Ejecutar suite antes de actualizar contenedor; guardar imagen activa antes de build y backup íntegro de SQLite. No publicar.
+
+## Pruebas H2 sin copiar respaldos
+No copiar el directorio de trabajo completo al contenedor: backups tiene permisos privados y no debe incluirse en las pruebas. Copiar únicamente app, tests, migrations, alembic.ini y pyproject.toml a /tmp/home-src; instalar .[test] en venv temporal y ejecutar pytest. Resultado e8f3df8: 14 passed, 1 warning, 8,66 s. Imagen previa pre-h2 conservada antes del build; no borrar imágenes ni volúmenes de otros proyectos.
