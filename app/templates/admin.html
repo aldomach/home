@@ -1,1 +1,34 @@
-<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administración · Home</title><link rel="stylesheet" href="/static/portal.css"></head><body><main><a href="/">Volver al portal</a><h1>Administración</h1><p>Acceso administrativo protegido. La edición del catálogo se incorporará en el siguiente bloque.</p></main></body></html>
+<!doctype html>
+<html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administración · Home</title><link rel="stylesheet" href="/static/portal.css"><script src="/static/portal.js" defer></script></head>
+<body><header class="top"><a href="/">← Portal</a><button id="theme" type="button">Cambiar tema</button></header><main>
+<h1>Administración</h1><p>Gestioná el catálogo sin modificar el código. Los nuevos servicios son privados y están deshabilitados por defecto.</p>
+{% macro category_form(group=None) %}
+<form class="filters" method="post" action="/admin/categories/save">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="item_id" value="{{ group.id if group else 0 }}">
+<label>Nombre <input name="name" required maxlength="100" value="{{ group.name if group else '' }}"></label>
+<label>Orden <input type="number" name="position" min="0" max="99999" value="{{ group.position if group else 0 }}"></label>
+<button>Guardar categoría</button></form>
+{% endmacro %}
+{% macro app_form(item=None) %}
+<form class="filters" method="post" action="/admin/applications/save">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="item_id" value="{{ item.id if item else 0 }}">
+<label>Nombre <input name="name" required maxlength="150" value="{{ item.name if item else '' }}"></label>
+<label>URL <input name="url" type="url" required maxlength="2048" value="{{ item.url if item else '' }}"></label>
+<label>Descripción <textarea name="description" maxlength="2000">{{ item.description if item else '' }}</textarea></label>
+<label>Categoría <select name="category_id" required>{% for group in groups %}<option value="{{ group.id }}" {% if item and item.category_id == group.id %}selected{% endif %}>{{ group.name }}</option>{% endfor %}</select></label>
+<label>Visibilidad <select name="visibility">{% for key, label in visibility.items() %}<option value="{{ key }}" {% if item and item.visibility == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Icono <select name="icon">{% for key, symbol in icons.items() %}<option value="{{ key }}" {% if item and item.icon == key %}selected{% endif %}>{{ symbol }} {{ key }}</option>{% endfor %}</select></label>
+<label>Orden <input type="number" name="position" min="0" max="99999" value="{{ item.position if item else 0 }}"></label>
+<label><input type="checkbox" name="enabled" value="true" {% if item and item.enabled %}checked{% endif %}> Habilitado</label>
+<button>Guardar aplicación</button></form>
+{% endmacro %}
+{% macro delete_form(path) %}
+<form method="post" action="{{ path }}" class="delete-form"><input type="hidden" name="csrf" value="{{ csrf }}"><label><input type="checkbox" required name="confirm" value="yes"> Confirmo la eliminación</label><button class="danger">Eliminar</button></form>
+{% endmacro %}
+<section class="admin-section"><h2>Aplicaciones ({{ apps|length }})</h2>
+{% if groups %}<details class="card"><summary>Nueva aplicación</summary>{{ app_form() }}</details>{% else %}<p>Creá una categoría primero.</p>{% endif %}
+{% for item, group in apps %}<details class="card"><summary>{{ item.name }} · {{ group.name }} · {{ visibility[item.visibility] }} · {{ 'Visible' if item.enabled else 'Oculto' }}</summary>{{ app_form(item) }}{{ delete_form('/admin/applications/' ~ item.id ~ '/delete') }}</details>{% endfor %}
+</section>
+<section class="admin-section"><h2>Categorías ({{ groups|length }})</h2><details class="card"><summary>Nueva categoría</summary>{{ category_form() }}</details>
+{% for group in groups %}<details class="card"><summary>{{ group.name }}</summary>{{ category_form(group) }}{{ delete_form('/admin/categories/' ~ group.id ~ '/delete') }}</details>{% endfor %}</section>
+</main></body></html>

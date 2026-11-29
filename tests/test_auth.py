@@ -75,3 +75,53 @@ def test_disabled_user_revokes_access(setup):
         user.enabled = False
         db.commit()
     assert "private item" not in client.get("/").text
+
+
+def test_admin_crud(setup):
+    client, engine = setup
+    assert login(client, "admin").status_code == 303
+    token = csrf(client.get("/admin"))
+    def post(path, **data):
+        return client.post("/admin/" + path, data={"csrf":token, **data}, follow_redirects=False)
+    assert post("categories/save", name="New category", position=2).status_code == 303
+    with Session(engine) as db:
+        group = db.scalar(select(Category).where(Category.name == "New category"))
+        gid = group.id
+    assert post("applications/save", name="New item", url="https://example.org", category_id=gid).status_code == 303
+    with Session(engine) as db:
+        item = db.scalar(select(Application).where(Application.name == "New item"))
+        assert item.visibility == "private" and not item.enabled
+        iid = item.id
+    assert "New item" not in client.get("/").text
+    assert post("applications/save", item_id=iid, name="Edited item", url="https://example.org", category_id=gid, enabled="true", visibility="public", icon="server").status_code == 303
+    assert "Edited item" in client.get("/").text
+    assert post("categories/save", item_id=gid, name="Renamed category").status_code == 303
+    assert "Renamed category" in client.get("/").text
+    assert post("categories/"+str(gid)+"/delete", confirm="yes").status_code == 409
+    assert post("applications/"+str(iid)+"/delete").status_code == 422
+    assert post("applications/"+str(iid)+"/delete", confirm="yes").status_code == 303
+    assert post("categories/"+str(gid)+"/delete", confirm="yes").status_code == 303
+    assert "Edited item" not in client.get("/").text
+
+def test_admin_write_authorization(setup):
+    client, engine = setup
+    data = {"name":"Unauthorized", "csrf":"wrong"}
+    assert client.post("/admin/categories/save", data=data).status_code == 403
+    assert login(client).status_code == 303
+    data["csrf"] = csrf(client.get("/"))
+    assert client.post("/admin/categories/save", data=data).status_code == 403
+    assert login(client, "admin").status_code == 303
+    assert client.post("/admin/categories/save", data=data).status_code == 403
+    with Session(engine) as db:
+        assert db.scalar(select(Category).where(Category.name == "Unauthorized")) is None
+
+def test_admin_invalid_values(setup):
+    client, _ = setup
+    assert login(client, "admin").status_code == 303
+    token = csrf(client.get("/admin"))
+    data = {"csrf":token,"name":"Invalid","url":"javascript:alert(1)","category_id":1}
+    assert client.post("/admin/applications/save", data=data).status_code == 422
+    data.update(url="https://example.org", visibility="unknown")
+    assert client.post("/admin/applications/save", data=data).status_code == 422
+    data.update(visibility="private", category_id=99999)
+    assert client.post("/admin/applications/save", data=data).status_code == 422

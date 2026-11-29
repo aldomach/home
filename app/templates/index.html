@@ -20,7 +20,7 @@
 <p class="count">{{ items|length }} servicios disponibles</p>
 <section class="cards" aria-label="Aplicaciones">
 {% for item in items %}
-<article class="card"><span class="symbol" aria-hidden="true">{{ '↗' if item.icon != 'book' else '▤' }}</span><p class="category">{{ item.category }}</p><h2>{{ item.name }}</h2><p>{{ item.description }}</p><a class="open" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Abrir servicio ↗</a></article>
+<article class="card"><span class="symbol" aria-hidden="true">{{ {'book':'▤','server':'▣','mail':'✉','rss':'◉','activity':'∿','code':'⌘','folder':'▰'}.get(item.icon,'↗') }}</span><p class="category">{{ item.category }}</p><h2>{{ item.name }}</h2><p>{{ item.description }}</p><a class="open" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Abrir servicio ↗</a></article>
 {% else %}<p>No hay servicios que coincidan con la búsqueda.</p>{% endfor %}
 </section>
 </main><footer>Home · Portal independiente · {% if role %}Sesión iniciada{% else %}Vista pública{% endif %}</footer>

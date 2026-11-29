@@ -29,3 +29,6 @@
 - Validación ARM64 de autenticación: 11 pruebas aprobadas; advertencias reducidas de nueve a una. Actualización del volumen existente pendiente.
 
 - Migración 0002 sobre volumen existente, backup íntegro y alta de administrador confirmados. Etiquetado de imagen anterior fallido; registrar limitación de rollback.
+
+### H2 — panel administrativo inicial
+- CRUD de aplicaciones y categorías, visibilidad, habilitación, orden e iconos; autorización admin y CSRF en escrituras. Tres pruebas nuevas pendientes de ejecución.

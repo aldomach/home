@@ -39,3 +39,7 @@ Cada tarea se cierra con evidencia verificable. Usar Issues para trabajos concre
 - [x] Backup íntegro, migración del volumen existente y alta interactiva de administrador.
 - [ ] Prueba interactiva de login y catálogo persistente tras migración.
 - [ ] Verificar restauración y estrategia de imagen previa; etiquetado anterior fallido.
+
+- [x] H2: implementar CRUD inicial con validación, confirmación, roles y CSRF.
+- [ ] Ejecutar 14 pruebas previstas y validar panel en navegador.
+- [ ] Etiquetas, auditoría, errores de formulario amigables, permisos granulares.

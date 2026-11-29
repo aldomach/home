@@ -106,15 +106,8 @@ def create_app(db_path: Path | None = None, *, secure_cookies: bool | None = Non
         response.delete_cookie(auth.COOKIE, path="/", secure=secure, httponly=True, samesite="strict")
         return response
 
-    @app.get("/admin", response_class=HTMLResponse)
-    def admin(request: Request):
-        with Session(engine) as db:
-            user, login = auth.current(db, request.cookies.get(auth.COOKIE))
-            if not user:
-                return RedirectResponse("/login", status_code=303)
-            if user.role != "admin":
-                raise HTTPException(403, "Acceso restringido")
-        return templates.TemplateResponse(request=request, name="admin.html", context={})
+    from app.modules.admin.routes import router as admin_router
+    app.include_router(admin_router(engine, templates))
 
     @app.get("/healthz")
     def health():

@@ -4,9 +4,9 @@ Actualizado: 2026-11-28.
 | Hito | Estado | Evidencia |
 |---|---|---|
 | H0 Diseño | Documentado; revisión pendiente | MASTER.md y DECISIONS.md |
-| H1 Base y portal | Pruebas ARM64 aprobadas; smoke test pendiente | Rama develop/h1-portal |
-| H2 Administración | Pendiente | — |
-| H3 Seguridad | Base implementada; pruebas pendientes | Migración 0002 y módulo auth |
+| H1 Base y portal | Pruebas ARM64 y smoke test aprobados; cierre pendiente | Rama develop/h1-portal |
+| H2 Administración | CRUD inicial implementado; pruebas pendientes | Módulo admin |
+| H3 Seguridad | Base validada; TOTP y auditoría pendientes | Migración 0002 y módulo auth |
 | H4 Personalización | Pendiente | — |
 | H5 Despliegue | Pendiente | — |
 | H6 Validación | Pendiente | — |
@@ -39,3 +39,6 @@ Evidencia de terminal del propietario, commit 9235551: build ARM64 exitoso en 18
 
 ## Migración de autenticación sobre volumen existente — 2026-11-29 UTC
 Evidencia de terminal del propietario: backup SQLite de 24 KiB, integrity_check=ok, permisos 0600 y SHA256 calculado; migración 0002_auth (head) aplicada, contenedor healthy, health HTTP OK, administrador creado interactivamente. No se comparte contraseña ni respaldo en Git. Falló etiquetar imagen anterior: Docker informó No such image para el identificador inspeccionado; no existe rollback de imagen confirmado. Conservar backup y referencia Git anterior, reconstrucción no necesariamente idéntica por dependencias sin lock. Pendiente prueba interactiva de login, comprobar catálogo previo, restauración de prueba, TOTP, auditoría y CRUD. Sin publicación externa.
+
+## H2 — administración inicial
+Propietario confirmó acceso por túnel SSH y respondió afirmativamente a la prueba interactiva; catálogo y rutas HTTP previamente verificados. Implementados CRUD de aplicaciones/categorías, orden numérico, iconos, visibilidad, habilitación y confirmación de eliminación. Escrituras POST con autorización admin y CSRF, transacciones SQLite, protección de categorías no vacías. Sin migración nueva. Pruebas de regresión escritas (14 totales esperadas), ejecución pendiente. Errores de formularios inicialmente HTTP 4xx; mejoras UX, etiquetas, auditoría, TOTP y permisos granulares pendientes. No publicar.
