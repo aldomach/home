@@ -11,4 +11,9 @@ Portal central independiente para proyectos, aplicaciones y servicios, destinado
 - [Historial](CHANGELOG.md): cambios por versión.
 - [Instrucciones de trabajo](AGENTS.md): reglas para colaboradores y asistentes.
 
-Proyecto en fase de diseño. No implica que exista un despliegue funcional. No publicar enlaces privados ni secretos en este repositorio público.
+Prototipo H1 en desarrollo; no desplegado. No implica que exista un despliegue funcional. No publicar enlaces privados ni secretos en este repositorio público.
+
+- [Desarrollo local](docs/DEVELOPMENT.md)
+
+- [Control de objetivos](docs/PROJECT-CONTROL.md)
+- [Hoja de ruta operativa y bloque activo](docs/ROADMAP.md)

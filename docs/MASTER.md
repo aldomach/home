@@ -47,3 +47,10 @@ Pytest y Playwright propuestos: CRUD, permisos por rol, ausencia de información
 
 ## Hitos
 Consultar BACKLOG.md y STATUS.md. Licencia, versiones exactas, puerto y retención pendientes de decisión. Esta es una versión reconstruida y adaptada al repositorio público a partir de las decisiones de conversación; no contiene inventario privado.
+
+## Ampliación de alcance — dashboard e integración
+- RF11: dashboard modular compacto por categorías, widgets opcionales y configuración de presentación; ver [VISUAL-DESIGN.md](VISUAL-DESIGN.md).
+- RF12: API versionada Home Connect para registro controlado, heartbeat, métricas y eventos de aplicaciones independientes; SDK y ejemplos para IA/Codex. Ver [HOME-CONNECT.md](HOME-CONNECT.md). La integración es opcional y no cambia la seguridad de los destinos.
+
+## Control de alcance
+[PROJECT-CONTROL.md](PROJECT-CONTROL.md) vincula objetivos, requisitos y criterios de aceptación. [ROADMAP.md](ROADMAP.md) establece el orden operativo vigente sin borrar hitos ni requisitos anteriores. Cambios de alcance requieren aprobación explícita del propietario.
